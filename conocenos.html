@@ -1,21 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Conocenos</title>
+    <title>Conócenos - CECILIA</title>
 </head>
 <body>
+
     <header>
-        <a href="#" class="logo">
+        <a href="index.html" class="logo">   
             <img src="img/logo1.png" alt="CECILIA Logo" class="logo-img" />
         </a>
         <nav>
-            <a href="/index.html" class="nav-link">Inicio</a>
-            <a href="/conocenos.html" class="nav-link">Contactos</a>
-            <a href="/galeria.html" class="nav-link">Galería</a>
+            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="conocenos.html" class="nav-link" style="color: orchid;">Contactos</a> <a href="galeria.html" class="nav-link">Galería</a>
         </nav>
     </header>
+
+    <section class="about-section">
+        <h2>Nuestra Historia</h2>
+        <div class="text-container">
+            <p>
+                En <strong>Artesanías ONT</strong>, creemos en la magia de lo hecho a mano. 
+                Nacimos en 2025 con la misión de crear accesorios únicos que resalten tu personalidad.
+                Cada pulsera y cadena es elaborada con dedicación, seleccionando los mejores materiales
+                para ofrecerte no solo un accesorio, sino una pieza de arte.
+            </p>
+            <p>
+                Nuestra inspiración viene de los colores de la naturaleza y las tendencias modernas,
+                fusionando lo tradicional con lo contemporáneo.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Escríbenos</h2>
+        <form class="contact-form">
+            <label for="name">Nombre:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Correo Electrónico:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Teléfono:</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            <label for="message">Mensaje:</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button class="btn-envio" type="submit">Enviar Mensaje</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Sobre Nosotros</h3>
+                <p>Artesanías ONT: Pulseras y cadenas hechas con amor y dedicación.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <a href="index.html">Inicio</a>
+                <a href="conocenos.html">Contactos</a>
+                <a href="galeria.html">Galería</a>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </div>
+        <p class="footer-bottom">© 2025 CECILIA. Todos los derechos reservados.</p>
+    </footer>
+
 </body>
 </html>

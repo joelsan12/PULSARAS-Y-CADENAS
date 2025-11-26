@@ -36,43 +36,74 @@ nav a:hover {
 }
 
 /* Banner */
+/* --- BANNER MODERNO --- */
 .main-img {
     position: relative;
-    background: url(img/banner.webp) no-repeat center center/cover;
-    height: 500px;
+    /* Truco Pro: Gradiente negro semitransparente sobre la imagen para que el texto se lea bien */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), 
+                url(img/banner.webp) no-repeat center center/cover;
+    
+    /* Usamos 'vh' para que ocupe el 70% de la altura de la pantalla del celular/pc */
+    height: 70vh; 
+    
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
+    color: white;
 }
 
-.container h1 {
+.banner-content h1 {
     font-size: 60px;
     margin: 0;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
 }
 
-.container h1 span {
+.banner-content h1 span {
     color: orchid;
-    display: block;
-    border: 6px solid orchid;
-    padding: 10px 26px;
+    /* Quitamos el borde cuadrado para un look más limpio */
+    border: none; 
+    display: inline;
+    padding: 0;
 }
 
-.info {
-    margin: 26px 0;
+.banner-content .subtitle {
     font-size: 24px;
-    display: block; /* Asegura que ocupe toda la línea */
+    margin: 15px 0 30px 0;
+    font-weight: 300;
+    opacity: 0.9;
 }
 
+/* Botón Mejorado */
 .btn {
-    display: inline-block; /* Mantiene el tamaño del contenido pero permite margen */
-    margin-top: 20px; /* Separación debajo de .info */
-    padding: 12px 28px;
+    display: inline-block;
+    padding: 15px 35px;
     background: orchid;
     color: white;
-    border-radius: 5px;
+    border-radius: 30px; /* Bordes redondos más modernos */
     text-decoration: none;
-    font-weight: 600;
+    font-weight: bold;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(218, 112, 214, 0.4); /* Sombra suave color orchid */
+}
+
+.btn:hover {
+    background: #d65db1; /* Un tono un poco más oscuro al pasar el mouse */
+    transform: translateY(-3px); /* El botón sube un poquito */
+    box-shadow: 0 6px 20px rgba(218, 112, 214, 0.6);
+}
+
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+    .banner-content h1 {
+        font-size: 40px;
+    }
+    .banner-content .subtitle {
+        font-size: 18px;
+    }
 }
 
 
@@ -111,6 +142,49 @@ h2 {
     object-fit: cover;
     border-radius: 8px;
 }
+
+/* Estilos para Testimonios */
+.testimonials {
+    background-color: #fdfdfd;
+    padding: 40px 20px;
+}
+
+.testimonial-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.testimonial-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    width: 280px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: #555;
+}
+
+.testimonial-card h4 {
+    color: orchid;
+    margin: 10px 0 5px 0;
+}
+
+.stars {
+    color: gold;
+    font-size: 20px;
+}
+
+
+
 
 /* Contact Form */
 .contact-form {
@@ -227,4 +301,72 @@ footer {
         flex-direction: column;
         align-items: center;
     }
+}
+
+/* Estilos específicos para la página Conocenos */
+.text-container {
+    max-width: 800px;
+    margin: 0 auto 40px auto; /* Centrado horizontal y margen inferior */
+    padding: 0 20px;
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Opcional: Un pequeño hover para el botón activo del menú */
+.nav-link.active {
+    color: orchid;
+}
+
+
+/* --- ESTILOS EXTRA PARA GALERÍA --- */
+
+.gallery-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden; /* Esconde lo que se salga de la tarjeta al hacer zoom */
+    height: 300px; /* Altura fija para que todas se vean iguales */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la foto llene el cuadro sin deformarse */
+    transition: transform 0.5s ease; /* Suaviza el zoom */
+    display: block;
+}
+
+/* Efecto Zoom al pasar el mouse */
+.gallery-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Capa oscura con texto (Overlay) */
+.gallery-card .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Fondo semi-transparente oscuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Invisible por defecto */
+    transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover .overlay {
+    opacity: 1; /* Visible al pasar el mouse */
+}
+
+.gallery-card .overlay span {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: 2px solid orchid;
+    padding: 10px 20px;
+    background: rgba(0,0,0,0.5);
 }
